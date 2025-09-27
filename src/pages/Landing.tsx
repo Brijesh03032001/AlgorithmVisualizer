@@ -1,716 +1,770 @@
-
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { 
   Cpu, Book, Play, Code, BarChart, Brain, 
   ArrowRight, GitFork, Share2, Zap, 
-  ArrowDown, CheckCircle2, Sparkles, MousePointer,
-  RefreshCw, Lightbulb, Clock, Trophy, PenTool, MoveUpRight,
-  Rocket, Stars, PartyPopper, Medal, Star, Laptop, FlaskConical, Atom
+  ArrowDown, CheckCircle2, Sparkles,
+  Clock, Trophy, PenTool, MoveUpRight,
+  Rocket, Stars, Medal, Star, Laptop, FlaskConical, Atom,
+  Eye, Users, MessageSquare, Github, PartyPopper, Menu, X,
+  Navigation, Search, Lightbulb, Target, Layers
 } from 'lucide-react';
-import { Alert, AlertTitle, AlertDescription } from '@/components/ui/alert';
-import { 
-  HoverCard,
-  HoverCardTrigger,
-  HoverCardContent
-} from '@/components/ui/hover-card';
-import { NavigationMenu, NavigationMenuList, NavigationMenuItem, NavigationMenuLink } from '@/components/ui/navigation-menu';
 import { Badge } from '@/components/ui/badge';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
+import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { 
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from '@/components/ui/navigation-menu';
 
-const PastelBackgroundShapes = () => {
-  return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-      <div className="blurred-circle w-96 h-96 top-0 left-0 bg-pastel-pink/40"></div>
-      <div className="blurred-circle w-80 h-80 bottom-0 right-0 bg-pastel-mint/40"></div>
-      <div className="blurred-circle w-72 h-72 top-1/3 right-1/4 bg-pastel-lavender/40"></div>
-      <div className="blurred-circle w-64 h-64 bottom-1/3 left-1/4 bg-pastel-peach/40"></div>
-      <div className="blurred-circle w-48 h-48 top-1/2 right-1/2 bg-pastel-sky/40"></div>
-    </div>
-  );
-};
+// Computer Science Icons from react-icons
+import { 
+  SiPython, SiJavascript, SiCplusplus, SiReact, 
+  SiNodedotjs, SiDocker, SiKubernetes, SiGit, SiGithub,
+  SiMongodb, SiPostgresql, SiRedis,
+  SiAmazon, SiGooglecloud, SiLinux,
+  SiTensorflow, SiGraphql,
+  SiTypescript, SiHtml5, SiCss3, SiTailwindcss,
+  SiVite
+} from 'react-icons/si';
+import { 
+  FaServer, FaDatabase, FaCloud, 
+  FaBrain, FaRobot
+} from 'react-icons/fa';
 
-const ParticlesBackground = () => {
+// ChatGPT-5 inspired floating particles background with CS icons
+const ChatGPTBackground = () => {
+  const icons = [
+    { Icon: SiPython, color: '#3776ab', name: 'Python' },
+    { Icon: SiJavascript, color: '#f7df1e', name: 'JavaScript' },
+    { Icon: SiCplusplus, color: '#00599c', name: 'C++' },
+    { Icon: SiReact, color: '#61dafb', name: 'React' },
+    { Icon: SiNodedotjs, color: '#339933', name: 'Node.js' },
+    { Icon: SiDocker, color: '#2496ed', name: 'Docker' },
+    { Icon: SiKubernetes, color: '#326ce5', name: 'Kubernetes' },
+    { Icon: SiGit, color: '#f05032', name: 'Git' },
+    { Icon: SiGithub, color: '#181717', name: 'GitHub' },
+    { Icon: SiMongodb, color: '#47a248', name: 'MongoDB' },
+    { Icon: SiPostgresql, color: '#336791', name: 'PostgreSQL' },
+    { Icon: SiRedis, color: '#dc382d', name: 'Redis' },
+    { Icon: SiAmazon, color: '#ff9900', name: 'AWS' },
+    { Icon: SiLinux, color: '#fcc624', name: 'Linux' },
+    { Icon: SiTensorflow, color: '#ff6f00', name: 'TensorFlow' },
+    { Icon: SiTypescript, color: '#3178c6', name: 'TypeScript' },
+    { Icon: SiGraphql, color: '#e10098', name: 'GraphQL' },
+    { Icon: SiHtml5, color: '#e34f26', name: 'HTML5' },
+    { Icon: SiCss3, color: '#1572b6', name: 'CSS3' },
+    { Icon: FaServer, color: '#4a90e2', name: 'Server' },
+    { Icon: FaDatabase, color: '#2ecc71', name: 'Database' },
+    { Icon: FaCloud, color: '#3498db', name: 'Cloud' },
+    { Icon: FaBrain, color: '#9b59b6', name: 'AI' },
+    { Icon: FaRobot, color: '#e74c3c', name: 'ML' },
+    { Icon: SiVite, color: '#646cff', name: 'Vite' },
+    { Icon: SiTailwindcss, color: '#06b6d4', name: 'Tailwind' },
+  ];
+
+  const [floatingIcons, setFloatingIcons] = useState([]);
+
+  useEffect(() => {
+    const generateFloatingIcons = () => {
+      const newIcons = Array.from({ length: 15 }, (_, i) => {
+        const iconData = icons[Math.floor(Math.random() * icons.length)];
+        return {
+          id: i,
+          ...iconData,
+          x: Math.random() * 100,
+          y: Math.random() * 100,
+          size: Math.random() * 20 + 25, // 25-45px
+          duration: Math.random() * 15 + 25, // 25-40s (slower)
+          delay: Math.random() * 8,
+          opacity: Math.random() * 0.3 + 0.2, // 0.2-0.5
+          rotation: Math.random() * 360,
+          direction: Math.random() > 0.5 ? 1 : -1,
+        };
+      });
+      setFloatingIcons(newIcons);
+    };
+
+    generateFloatingIcons();
+  }, []);
+
   return (
-    <div className="absolute inset-0 overflow-hidden opacity-60 pointer-events-none">
-      <div className="absolute top-0 left-0 w-full h-full">
-        {Array.from({ length: 80 }).map((_, i) => (
+    <div className="fixed inset-0 overflow-hidden pointer-events-none z-0" style={{ contain: 'layout style paint' }}>
+      {/* Animated gradient orbs */}
+      <div className="absolute inset-0 opacity-20">
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 rounded-full animate-float-particle" 
+             style={{ 
+               background: 'radial-gradient(circle, rgba(255,0,129,0.3) 0%, rgba(255,140,0,0.2) 50%, transparent 100%)',
+               filter: 'blur(40px)',
+               animationDelay: '0s'
+             }}></div>
+        <div className="absolute top-1/3 right-1/3 w-80 h-80 rounded-full animate-float-particle" 
+             style={{ 
+               background: 'radial-gradient(circle, rgba(64,224,208,0.3) 0%, rgba(255,140,0,0.2) 50%, transparent 100%)',
+               filter: 'blur(50px)',
+               animationDelay: '3s'
+             }}></div>
+        <div className="absolute bottom-1/4 left-1/2 w-72 h-72 rounded-full animate-float-particle" 
+             style={{ 
+               background: 'radial-gradient(circle, rgba(255,140,0,0.3) 0%, rgba(255,0,129,0.2) 50%, transparent 100%)',
+               filter: 'blur(35px)',
+               animationDelay: '6s'
+             }}></div>
+        <div className="absolute top-2/3 right-1/4 w-64 h-64 rounded-full animate-float-particle" 
+             style={{ 
+               background: 'radial-gradient(circle, rgba(138,43,226,0.3) 0%, rgba(64,224,208,0.2) 50%, transparent 100%)',
+               filter: 'blur(45px)',
+               animationDelay: '9s'
+             }}></div>
+      </div>
+      
+      {/* Floating geometric shapes */}
+      <div className="absolute inset-0">
+        {Array.from({ length: 15 }).map((_, i) => (
           <div 
             key={i}
-            className="absolute rounded-full animate-pulse-soft"
+            className="absolute animate-float-particle"
             style={{
-              width: Math.random() * 12 + 4 + 'px',
-              height: Math.random() * 12 + 4 + 'px',
               top: Math.random() * 100 + '%',
               left: Math.random() * 100 + '%',
-              background: `hsl(${Math.random() * 60 + 270}, 100%, 85%)`,
-              animationDelay: Math.random() * 5 + 's',
-              animationDuration: Math.random() * 5 + 3 + 's',
-              boxShadow: `0 0 15px hsl(${Math.random() * 60 + 270}, 100%, 85%, 0.9)`,
-              filter: 'blur(1px)',
-              transform: `scale(${Math.random() * 1 + 0.5})`,
+              animationDelay: Math.random() * 15 + 's',
+              animationDuration: (Math.random() * 20 + 30) + 's',
             }}
-          />
+          >
+            <div 
+              className="w-3 h-3 opacity-40"
+              style={{
+                background: `linear-gradient(45deg, 
+                  hsl(${Math.random() * 360}, 70%, 80%), 
+                  hsl(${Math.random() * 360}, 70%, 60%))`,
+                borderRadius: Math.random() > 0.5 ? '50%' : '20%',
+                filter: 'blur(1px)'
+              }}
+            />
+          </div>
         ))}
-        {Array.from({ length: 40 }).map((_, i) => (
+      </div>
+
+      {/* Floating CS Icons */}
+      <div className="absolute inset-0" style={{ contain: 'layout style' }}>
+        {floatingIcons.map((iconData) => (
           <div 
-            key={i + 'line'}
-            className="absolute animate-pulse-soft opacity-60"
+            key={iconData.id}
+            className="absolute will-change-transform"
             style={{
-              height: '1px',
-              width: Math.random() * 200 + 80 + 'px',
-              top: Math.random() * 100 + '%',
-              left: Math.random() * 100 + '%',
-              transform: `rotate(${Math.random() * 360}deg)`,
-              background: `linear-gradient(90deg, transparent, hsl(${Math.random() * 60 + 270}, 100%, 80%), transparent)`,
-              animationDelay: Math.random() * 5 + 's',
-              animationDuration: Math.random() * 5 + 3 + 's',
-              filter: 'blur(0.5px)',
+              left: `${iconData.x}%`,
+              top: `${iconData.y}%`,
+              animation: `float-cs-icon-optimized ${iconData.duration}s ease-in-out infinite`,
+              animationDelay: `${iconData.delay}s`,
+              opacity: iconData.opacity,
+              transform: `rotate(${iconData.rotation}deg)`,
             }}
-          />
+          >
+            <div 
+              className="flex items-center justify-center transition-transform duration-300 hover:scale-110 group"
+              style={{
+                width: `${iconData.size}px`,
+                height: `${iconData.size}px`,
+              }}
+            >
+              <iconData.Icon 
+                style={{ 
+                  color: iconData.color,
+                  fontSize: `${iconData.size * 0.8}px`,
+                  filter: 'drop-shadow(0 2px 8px rgba(0,0,0,0.3))',
+                }}
+                className="transition-colors duration-300"
+              />
+              {/* Tooltip */}
+              <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap pointer-events-none z-10">
+                {iconData.name}
+              </div>
+            </div>
+          </div>
         ))}
       </div>
     </div>
   );
 };
 
-const AnimatedCodeSnippet = () => {
+// Enhanced interactive code snippet
+const ChatGPTCodeSnippet = () => {
   const [currentLine, setCurrentLine] = useState(0);
+  const [isTyping, setIsTyping] = useState(false);
+  
   const codeLines = [
-    'function binarySearch(arr, target) {',
-    '  let left = 0;',
-    '  let right = arr.length - 1;',
-    '  while (left <= right) {',
-    '    const mid = Math.floor((left + right) / 2);',
-    '    if (arr[mid] === target) return mid;',
-    '    if (arr[mid] < target) left = mid + 1;',
-    '    else right = mid - 1;',
-    '  }',
-    '  return -1;',
+    'function quickSort(arr) {',
+    '  if (arr.length <= 1) return arr;',
+    '  const pivot = arr[Math.floor(arr.length / 2)];',
+    '  const left = arr.filter(x => x < pivot);',
+    '  const middle = arr.filter(x => x === pivot);',
+    '  const right = arr.filter(x => x > pivot);',
+    '  return [...quickSort(left), ...middle, ...quickSort(right)];',
     '}'
   ];
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setCurrentLine((prev) => (prev + 1) % codeLines.length);
-    }, 1000);
+      setIsTyping(true);
+      setTimeout(() => {
+        setCurrentLine((prev) => (prev + 1) % codeLines.length);
+        setIsTyping(false);
+      }, 500);
+    }, 2500);
     return () => clearInterval(interval);
   }, []);
 
-  const getLineColor = (index) => {
-    const colors = ['text-pink-400', 'text-purple-400', 'text-blue-400', 'text-cyan-400', 'text-green-400', 'text-yellow-400', 'text-orange-400', 'text-red-400'];
-    return colors[index % colors.length];
-  };
-
   return (
-    <div className="bg-white/30 backdrop-blur-md rounded-xl p-4 text-left text-sm font-mono shadow-xl overflow-hidden border-2 border-pink-200 relative transition-all duration-300 hover:scale-105 transform hover:shadow-[0_0_15px_rgba(255,192,203,0.5)] card-3d-effect">
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-pastel-pink via-pastel-lavender to-pastel-sky"></div>
-      {codeLines.map((line, i) => (
-        <div 
-          key={i} 
-          className={`transition-colors duration-300 py-1 ${getLineColor(i)} ${i === currentLine ? 'bg-gradient-to-r from-pastel-pink/30 via-pastel-lavender/30 to-pastel-sky/30 text-gray-800 font-bold translate-x-2' : ''}`}
-          style={{ transition: 'all 0.3s ease' }}
-        >
-          {line}
+    <div className="card-chatgpt animate-breathing-glow">
+      <div className="absolute top-4 left-4 flex space-x-2">
+        <div className="w-3 h-3 rounded-full bg-red-400"></div>
+        <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+        <div className="w-3 h-3 rounded-full bg-green-400"></div>
+      </div>
+      
+      <div className="mt-8 font-mono text-sm leading-relaxed">
+        {codeLines.map((line, i) => (
+          <div 
+            key={i} 
+            className={`py-1.5 px-4 transition-all duration-700 rounded ${
+              i === currentLine 
+                ? 'bg-white/20 text-enhanced font-semibold shadow-lg border-l-4 border-blue-400' 
+                : 'text-enhanced-light'
+            } ${isTyping && i === currentLine ? 'animate-pulse' : ''}`}
+          >
+            <span className="text-purple-300">{i + 1}</span>
+            <span className="ml-4">{line}</span>
+          </div>
+        ))}
+      </div>
+      
+      <div className="mt-4 flex items-center justify-between text-xs text-enhanced-light">
+        <span>quicksort.js</span>
+        <div className="flex items-center space-x-2">
+          <div className={`w-2 h-2 rounded-full ${isTyping ? 'bg-green-400 animate-pulse' : 'bg-gray-400'}`}></div>
+          <span>{isTyping ? 'Running...' : 'Ready'}</span>
         </div>
-      ))}
+      </div>
     </div>
   );
 };
 
-const SimpleVisualization = () => {
-  const [bars, setBars] = useState([
-    { height: 60, color: 'bg-pastel-pink', active: false },
-    { height: 90, color: 'bg-pastel-lavender', active: false },
-    { height: 40, color: 'bg-pastel-sky', active: false },
-    { height: 75, color: 'bg-pastel-mint', active: false },
-    { height: 55, color: 'bg-pastel-peach', active: false },
-    { height: 85, color: 'bg-pastel-yellow', active: false },
-    { height: 30, color: 'bg-pastel-coral', active: false },
-  ]);
+// Enhanced visualization component with ChatGPT-5 style
+const ChatGPTVisualization = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [viewMode, setViewMode] = useState(0); // 0: Speed, 1: Memory, 2: Difficulty
+  
+  const viewModes = ['Speed (ops/sec)', 'Memory Usage (MB)', 'Learning Difficulty'];
+  
+  // Real execution metrics that are understandable
+  const speedData = [
+    { value: 95, label: 'Quick Sort', color: 'from-blue-400 to-blue-600', unit: '2.1M', desc: 'operations/sec' },
+    { value: 88, label: 'Merge Sort', color: 'from-purple-400 to-purple-600', unit: '1.8M', desc: 'operations/sec' },
+    { value: 75, label: 'Heap Sort', color: 'from-green-400 to-green-600', unit: '1.5M', desc: 'operations/sec' },
+    { value: 100, label: 'Binary Search', color: 'from-yellow-400 to-yellow-600', unit: '3.2M', desc: 'operations/sec' },
+    { value: 70, label: 'Graph DFS', color: 'from-pink-400 to-pink-600', unit: '1.2M', desc: 'operations/sec' },
+    { value: 85, label: 'Hash Table', color: 'from-indigo-400 to-indigo-600', unit: '2.8M', desc: 'operations/sec' },
+  ];
+
+  const memoryData = [
+    { value: 75, label: 'Quick Sort', color: 'from-blue-400 to-blue-600', unit: '1.2', desc: 'MB memory' },
+    { value: 85, label: 'Merge Sort', color: 'from-purple-400 to-purple-600', unit: '2.1', desc: 'MB memory' },
+    { value: 65, label: 'Heap Sort', color: 'from-green-400 to-green-600', unit: '0.8', desc: 'MB memory' },
+    { value: 45, label: 'Binary Search', color: 'from-yellow-400 to-yellow-600', unit: '0.3', desc: 'MB memory' },
+    { value: 90, label: 'Graph DFS', color: 'from-pink-400 to-pink-600', unit: '3.2', desc: 'MB memory' },
+    { value: 100, label: 'Hash Table', color: 'from-indigo-400 to-indigo-600', unit: '4.5', desc: 'MB memory' },
+  ];
+
+  const difficultyData = [
+    { value: 70, label: 'Quick Sort', color: 'from-blue-400 to-blue-600', unit: '★★★', desc: 'Intermediate' },
+    { value: 85, label: 'Merge Sort', color: 'from-purple-400 to-purple-600', unit: '★★★★', desc: 'Advanced' },
+    { value: 90, label: 'Heap Sort', color: 'from-green-400 to-green-600', unit: '★★★★', desc: 'Advanced' },
+    { value: 35, label: 'Binary Search', color: 'from-yellow-400 to-yellow-600', unit: '★★', desc: 'Beginner' },
+    { value: 75, label: 'Graph DFS', color: 'from-pink-400 to-pink-600', unit: '★★★', desc: 'Intermediate' },
+    { value: 80, label: 'Hash Table', color: 'from-indigo-400 to-indigo-600', unit: '★★★', desc: 'Intermediate' },
+  ];
+
+  const allData = [speedData, memoryData, difficultyData];
+  const currentData = allData[viewMode];
 
   useEffect(() => {
-    let currentIndex = 0;
     const interval = setInterval(() => {
-      setBars(prev => 
-        prev.map((bar, i) => ({
-          ...bar,
-          active: i === currentIndex
-        }))
-      );
-      currentIndex = (currentIndex + 1) % bars.length;
-    }, 800);
-
+      setIsAnimating(true);
+      setTimeout(() => {
+        setActiveIndex((prev) => (prev + 1) % currentData.length);
+        setIsAnimating(false);
+      }, 300);
+    }, 2500);
     return () => clearInterval(interval);
-  }, []);
+  }, [currentData]);
 
   return (
-    <div className="bg-white/30 backdrop-blur-md p-6 rounded-xl shadow-xl border border-pink-200 flex items-end justify-center h-56 gap-3 transition-all duration-300 hover:scale-105 transform hover:shadow-[0_0_15px_rgba(255,192,203,0.5)] card-3d-effect">
-      {bars.map((bar, i) => (
-        <div 
-          key={i} 
-          className={`w-8 rounded-t-md transition-all duration-300 ${bar.color} ${bar.active ? 'shadow-lg shadow-pink-300/50 scale-y-110' : ''}`}
-          style={{ 
-            height: `${bar.height}%`,
-            transform: bar.active ? 'scaleY(1.1)' : 'scaleY(1)',
-            boxShadow: bar.active ? '0 0 10px rgba(255, 192, 203, 0.7)' : 'none'
-          }}
-        ></div>
-      ))}
+    <div className="card-chatgpt p-8 min-h-[500px]">
+      <div className="flex items-center justify-between mb-6">
+        <h3 className="text-lg font-semibold text-enhanced">Algorithm Comparison</h3>
+        <div className="flex items-center space-x-4">
+          <select 
+            value={viewMode} 
+            onChange={(e) => setViewMode(Number(e.target.value))}
+            className="bg-white/10 border border-white/20 rounded-lg px-3 py-1 text-sm text-enhanced focus:outline-none focus:ring-2 focus:ring-blue-400"
+          >
+            {viewModes.map((mode, i) => (
+              <option key={i} value={i} className="bg-gray-800 text-white">{mode}</option>
+            ))}
+          </select>
+          <div className="flex items-center space-x-2">
+            <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse"></div>
+            <span className="text-xs text-enhanced-light">Live</span>
+          </div>
+        </div>
+      </div>
+      
+      <div className="flex justify-center items-end h-80 gap-4 px-4">
+        {currentData.map((point, i) => (
+          <div key={i} className="flex flex-col items-center space-y-3 flex-1 max-w-[80px]">
+            <div 
+              className={`w-full bg-gradient-to-t ${point.color} rounded-t-xl transition-all duration-1000 relative shadow-lg ${
+                i === activeIndex ? 'shadow-2xl scale-110 brightness-110' : ''
+              } ${isAnimating && i === activeIndex ? 'animate-pulse' : ''}`}
+              style={{ 
+                height: `${Math.max(point.value * 2.2, 40)}%`,
+                minHeight: '120px',
+                boxShadow: i === activeIndex ? `0 0 30px rgba(59, 130, 246, 0.6)` : '0 4px 15px rgba(0, 0, 0, 0.2)'
+              }}
+            >
+              {/* Value display */}
+              <div className={`absolute -top-16 left-1/2 transform -translate-x-1/2 text-center transition-all duration-300 ${
+                i === activeIndex ? 'text-enhanced scale-110' : 'text-enhanced-light'
+              }`}>
+                <div className="text-sm font-bold">{point.unit}</div>
+                <div className="text-xs opacity-80">{point.desc}</div>
+              </div>
+              
+              {/* Glow effect for active bar */}
+              {i === activeIndex && (
+                <div className="absolute inset-0 rounded-t-xl bg-white/20 animate-pulse"></div>
+              )}
+            </div>
+            <span className={`text-sm text-center transition-colors duration-300 leading-tight font-medium ${
+              i === activeIndex ? 'text-enhanced font-bold scale-105' : 'text-enhanced-light'
+            }`}>
+              {point.label}
+            </span>
+          </div>
+        ))}
+      </div>
+      
+      <div className="mt-8 text-center">
+        <p className="text-enhanced-light text-sm mb-4">
+          {viewMode === 0 && "Execution speed comparison for 1 million element arrays"}
+          {viewMode === 1 && "Memory consumption for processing large datasets"}
+          {viewMode === 2 && "Learning difficulty and complexity levels"}
+        </p>
+        <div className="flex justify-center space-x-2">
+          {currentData.map((_, i) => (
+            <div 
+              key={i}
+              className={`w-2 h-2 rounded-full transition-all duration-300 ${
+                i === activeIndex ? 'bg-white scale-125' : 'bg-gray-500'
+              }`}
+            ></div>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
 
-const FeatureCard = ({ icon, title, description, iconColor, delay }) => {
+// Feature card with ChatGPT-5 styling
+const ChatGPTFeatureCard = ({ icon, title, description, delay, gradient }) => {
   return (
     <div 
-      className="feature-card card-3d-effect group"
+      className="card-chatgpt group relative overflow-hidden"
       style={{ 
         animationDelay: `${delay}ms`,
-        animation: 'scale-in 0.5s ease-out forwards'
       }}
     >
-      <div className="absolute -right-20 -top-20 w-40 h-40 bg-gradient-to-br from-transparent to-white/5 rounded-full transition-transform duration-500 group-hover:scale-150"></div>
-      
-      <div className={`w-16 h-16 ${iconColor} rounded-xl flex items-center justify-center mb-6 shadow-lg transition-all duration-300 group-hover:scale-110`}>
-        <div className="transform transition-transform duration-500 group-hover:rotate-12 text-gray-700">
-          {icon}
-        </div>
+      <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+        <div className={`absolute inset-0 bg-gradient-to-br ${gradient} opacity-10 rounded-xl`}></div>
       </div>
       
-      <h3 className="text-2xl font-bold mb-3 bg-clip-text text-transparent bg-gradient-to-r from-gray-700 to-gray-900">{title}</h3>
-      
-      <p className="text-gray-700 transition-colors duration-300 group-hover:text-gray-800">
-        {description}
-      </p>
-      
-      <div className="absolute bottom-3 right-3 opacity-0 transform translate-y-2 transition-all duration-300 group-hover:opacity-100 group-hover:translate-y-0">
-        <MoveUpRight className="text-pink-400 w-5 h-5" />
-      </div>
-    </div>
-  );
-};
-
-const AlgorithmPatternCard = ({ icon, title, description, delay, colorClass }) => {
-  const cardClasses = [
-    "bg-pastel-pink/50",
-    "bg-pastel-lavender/50",
-    "bg-pastel-sky/50",
-    "bg-pastel-mint/50",
-    "bg-pastel-peach/50",
-    "bg-pastel-yellow/50",
-  ];
-  
-  const hoverClasses = [
-    "hover:bg-pastel-pink/60",
-    "hover:bg-pastel-lavender/60",
-    "hover:bg-pastel-sky/60",
-    "hover:bg-pastel-mint/60", 
-    "hover:bg-pastel-peach/60",
-    "hover:bg-pastel-yellow/60",
-  ];
-
-  return (
-    <div 
-      className={`glassmorphism p-6 rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 border border-white/40 transform hover:-translate-y-2 ${cardClasses[colorClass % cardClasses.length]} ${hoverClasses[colorClass % hoverClasses.length]} card-3d-effect`}
-      style={{ 
-        animationDelay: `${delay}ms`,
-        animation: 'float 5s infinite ease-in-out',
-        transform: 'translateY(0px)'
-      }}
-    >
-      <div className="w-14 h-14 bg-white/70 rounded-xl flex items-center justify-center mb-4 shadow-md text-gray-700">
-        {icon}
-      </div>
-      <h3 className="text-xl font-bold mb-2 text-gray-800">{title}</h3>
-      <p className="text-gray-700">
-        {description}
-      </p>
-    </div>
-  );
-};
-
-const ComparisonTable = () => {
-  return (
-    <div className="w-full max-w-4xl mx-auto mt-12 mb-16 overflow-hidden rounded-xl backdrop-blur-md bg-white/30 border border-pink-200/70 shadow-lg">
-      <div className="grid grid-cols-3 text-left">
-        <div className="p-5 bg-pastel-lavender/40 border-b border-white/30">
-          <h3 className="text-lg font-bold text-gray-800">Feature</h3>
-        </div>
-        <div className="p-5 bg-pastel-pink/40 border-b border-white/30">
-          <h3 className="text-lg font-bold text-gray-800">Without AlgoLab</h3>
-        </div>
-        <div className="p-5 bg-pastel-mint/40 border-b border-white/30">
-          <h3 className="text-lg font-bold text-gray-800">With AlgoLab</h3>
-        </div>
-        
-        <div className="p-5 border-b border-pink-200/30 bg-white/20">
-          <div className="flex items-center gap-2">
-            <Clock className="h-5 w-5 text-gray-700" />
-            <span className="font-medium text-gray-800">Learning Speed</span>
-          </div>
-        </div>
-        <div className="p-5 border-b border-pink-200/30 bg-white/10">
-          <div className="flex items-center gap-2">
-            <span className="text-gray-700">Slow, text-heavy learning with minimal visual aids</span>
-          </div>
-        </div>
-        <div className="p-5 border-b border-pink-200/30 bg-white/20">
-          <div className="flex items-center gap-2 text-gray-700">
-            <span>2-3x faster with interactive visualizations and step-by-step guides</span>
+      <div className="relative z-10">
+        <div className="w-14 h-14 mb-6 mx-auto">
+          <div className={`w-full h-full bg-gradient-to-br ${gradient} rounded-xl flex items-center justify-center text-white shadow-lg transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
+            {icon}
           </div>
         </div>
         
-        <div className="p-5 border-b border-pink-200/30 bg-white/20">
-          <div className="flex items-center gap-2">
-            <Brain className="h-5 w-5 text-gray-700" />
-            <span className="font-medium text-gray-800">Comprehension</span>
-          </div>
-        </div>
-        <div className="p-5 border-b border-pink-200/30 bg-white/10">
-          <div className="flex items-center gap-2">
-            <span className="text-gray-700">Surface-level understanding with frequent confusion</span>
-          </div>
-        </div>
-        <div className="p-5 border-b border-pink-200/30 bg-white/20">
-          <div className="flex items-center gap-2 text-gray-700">
-            <span>Deep intuition through visual pattern recognition</span>
-          </div>
-        </div>
+        <h3 className="text-xl font-bold mb-3 text-enhanced group-hover:animate-text-shimmer">{title}</h3>
+        <p className="text-enhanced-light leading-relaxed group-hover:text-white transition-colors duration-300">
+          {description}
+        </p>
         
-        <div className="p-5 border-b border-pink-200/30 bg-white/20">
-          <div className="flex items-center gap-2">
-            <Trophy className="h-5 w-5 text-gray-700" />
-            <span className="font-medium text-gray-800">Interview Readiness</span>
-          </div>
-        </div>
-        <div className="p-5 border-b border-pink-200/30 bg-white/10">
-          <div className="flex items-center gap-2">
-            <span className="text-gray-700">Memorization without understanding the "why"</span>
-          </div>
-        </div>
-        <div className="p-5 border-b border-pink-200/30 bg-white/20">
-          <div className="flex items-center gap-2 text-gray-700">
-            <span>Pattern recognition skills for solving novel problems</span>
-          </div>
-        </div>
-        
-        <div className="p-5 bg-white/20">
-          <div className="flex items-center gap-2">
-            <PenTool className="h-5 w-5 text-gray-700" />
-            <span className="font-medium text-gray-800">Learning Experience</span>
-          </div>
-        </div>
-        <div className="p-5 bg-white/10">
-          <div className="flex items-center gap-2">
-            <span className="text-gray-700">Tedious and frustrating</span>
-          </div>
-        </div>
-        <div className="p-5 bg-white/20">
-          <div className="flex items-center gap-2 text-gray-700">
-            <span>Engaging, interactive, and enjoyable</span>
-          </div>
+        <div className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-all duration-300 transform translate-x-2 group-hover:translate-x-0">
+          <ArrowRight className="w-5 h-5 text-enhanced" />
         </div>
       </div>
     </div>
   );
 };
 
+// Main Landing component with ChatGPT-5 theme
 const Landing = () => {
   const [isVisible, setIsVisible] = useState({
     features: false,
-    patterns: false,
-    cta: false,
-    comparison: false
+    showcase: false,
+    cta: false
   });
   
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const heroRef = useRef(null);
-  const visualizerSectionRef = useRef(null);
-  
-  const [offset, setOffset] = useState(0);
-  
-  const handleScroll = () => {
-    setOffset(window.pageYOffset);
-    
-    const scrollPosition = window.scrollY + window.innerHeight;
-    
-    const featuresSection = document.getElementById('features-section');
-    const patternsSection = document.getElementById('patterns-section');
-    const comparisonSection = document.getElementById('comparison-section');
-    const ctaSection = document.getElementById('cta-section');
-    
-    if (featuresSection && scrollPosition > featuresSection.offsetTop + 100) {
-      setIsVisible(prev => ({ ...prev, features: true }));
-    }
-    
-    if (patternsSection && scrollPosition > patternsSection.offsetTop + 100) {
-      setIsVisible(prev => ({ ...prev, patterns: true }));
-    }
-    
-    if (comparisonSection && scrollPosition > comparisonSection.offsetTop + 100) {
-      setIsVisible(prev => ({ ...prev, comparison: true }));
-    }
-    
-    if (ctaSection && scrollPosition > ctaSection.offsetTop + 100) {
-      setIsVisible(prev => ({ ...prev, cta: true }));
-    }
-  };
-  
-  const scrollToVisualizer = () => {
-    visualizerSectionRef.current?.scrollIntoView({
-      behavior: 'smooth'
-    });
-  };
-  
+  const showcaseRef = useRef(null);
+
   useEffect(() => {
-    window.addEventListener('scroll', handleScroll);
-    handleScroll();
-    
-    return () => window.removeEventListener('scroll', handleScroll);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            setIsVisible(prev => ({ ...prev, [id]: true }));
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const sections = document.querySelectorAll('[id]');
+    sections.forEach((section) => observer.observe(section));
+
+    return () => observer.disconnect();
   }, []);
 
+  const scrollToShowcase = () => {
+    showcaseRef.current?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
-    <div className="min-h-screen relative overflow-x-hidden">
-      <PastelBackgroundShapes />
-      <ParticlesBackground />
+    <div className="min-h-screen relative overflow-x-hidden" style={{ contain: 'layout style' }}>
+      <ChatGPTBackground />
       
-      <div 
-        className="absolute inset-0 pointer-events-none z-0 opacity-50"
-        style={{ transform: `translateY(${offset * 0.2}px)` }}
-      >
-        <div className="absolute top-1/4 left-1/4 w-32 h-32 rounded-full bg-gradient-to-r from-pastel-pink to-pastel-lavender blur-3xl"></div>
-        <div className="absolute top-1/3 right-1/3 w-48 h-48 rounded-full bg-gradient-to-r from-pastel-sky to-pastel-mint blur-3xl"></div>
-        <div className="absolute bottom-1/4 left-1/3 w-40 h-40 rounded-full bg-gradient-to-r from-pastel-peach to-pastel-yellow blur-3xl"></div>
-      </div>
+      {/* Dark overlay for better text visibility */}
+      <div className="fixed inset-0 bg-black/20 z-[1] pointer-events-none"></div>
       
-      <header className="container mx-auto px-4 py-6 relative z-10">
-        <NavigationMenu className="max-w-full w-full justify-between">
-          <NavigationMenuList>
-            <NavigationMenuItem className="font-bold text-2xl text-gray-800 flex items-center">
-              <Atom className="mr-2 h-6 w-6 text-gray-800" />
-              <span className="shimmer">AlgoLab</span>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-          <NavigationMenuList className="space-x-2">
-            <NavigationMenuItem>
-              <Link to="/visualizer" className="px-4 py-2 rounded-md hover:bg-pastel-pink/20 transition-colors flex items-center group text-gray-800">
-                <Zap className="w-4 h-4 mr-1 text-gray-700 transition-transform duration-300 group-hover:rotate-12" />
-                <span>Visualizer</span>
-              </Link>
-            </NavigationMenuItem>
-            <NavigationMenuItem>
-              <Link to="/learn" className="px-4 py-2 rounded-md hover:bg-pastel-lavender/20 transition-colors flex items-center group text-gray-800">
-                <Book className="w-4 h-4 mr-1 text-gray-700 transition-transform duration-300 group-hover:scale-110" />
-                <span>Learn</span>
-              </Link>
-            </NavigationMenuItem>
-          </NavigationMenuList>
-        </NavigationMenu>
+      {/* Navigation */}
+      <header className="container mx-auto px-6 py-6 relative z-10">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center space-x-3">
+            <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center animate-breathing-glow">
+              <Atom className="h-6 w-6 text-white" />
+            </div>
+            <span className="font-bold text-2xl text-enhanced">AlgoLab</span>
+          </div>
+          
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center space-x-8">
+            <Link to="/visualizer" className="glass-high-contrast px-4 py-2 text-enhanced hover:text-blue-300 transition-colors flex items-center group">
+              <Zap className="w-4 h-4 mr-2 transition-transform duration-300 group-hover:rotate-12" />
+              Visualizer
+            </Link>
+            <Link to="/learn" className="glass-high-contrast px-4 py-2 text-enhanced hover:text-purple-300 transition-colors flex items-center group">
+              <Book className="w-4 h-4 mr-2 transition-transform duration-300 group-hover:scale-110" />
+              Learn
+            </Link>
+            <button className="btn-chatgpt-primary bg-gradient-to-r from-orange-500/80 to-amber-600/80 hover:from-orange-400/90 hover:to-amber-500/90 px-6 py-2.5 text-white font-semibold rounded-lg transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-orange-500/30 border border-orange-400/50 hover:border-amber-400/70">
+              <span className="flex items-center">
+                <Sparkles className="mr-2 h-4 w-4" />
+                Get Started
+              </span>
+            </button>
+          </nav>
+
+          {/* Mobile menu button */}
+          <button 
+            className="md:hidden glass-high-contrast p-2 text-enhanced"
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          >
+            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
+        </div>
+
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <div className="md:hidden mt-4 glass-high-contrast p-4 rounded-xl">
+            <nav className="flex flex-col space-y-4">
+              <Link to="/visualizer" className="text-enhanced hover:text-blue-300 transition-colors">Visualizer</Link>
+              <Link to="/learn" className="text-enhanced hover:text-purple-300 transition-colors">Learn</Link>
+              <button className="btn-chatgpt-primary w-full">Get Started</button>
+            </nav>
+          </div>
+        )}
       </header>
 
-      <div ref={heroRef} className="container mx-auto px-4 pt-20 pb-16 relative z-10">
-        <div className="text-center max-w-4xl mx-auto space-y-6 animate-fade-in">
-          <div className="flex justify-center mb-8">
-            <div className="w-24 h-24 bg-gradient-to-br from-pastel-lavender via-pastel-pink to-white rounded-2xl flex items-center justify-center shadow-lg animate-float glow">
-              <Cpu className="text-gray-800" size={40} />
-            </div>
+      {/* Hero Section */}
+      <section ref={heroRef} className="container mx-auto px-6 pt-16 pb-24 relative z-10">
+        <div className="text-center max-w-5xl mx-auto">
+          <div className="mb-8">
+            <Badge className="relative overflow-hidden bg-gradient-to-r from-blue-500/20 via-purple-500/20 to-pink-500/20 border border-blue-400/30 text-white px-6 py-2 text-sm font-medium rounded-full backdrop-blur-sm animate-breathing-glow hover:scale-105 transition-all duration-300">
+              <div className="absolute inset-0 bg-gradient-to-r from-blue-400/10 to-purple-400/10 animate-chatgpt-gradient"></div>
+              <div className="relative flex items-center">
+                <Sparkles className="mr-2 h-4 w-4 animate-pulse text-blue-300" />
+                AI-Powered Algorithm Learning
+              </div>
+            </Badge>
           </div>
-          <Badge className="mb-2 px-4 py-1 bg-gradient-to-r from-pastel-lavender to-pastel-pink hover:from-pastel-lavender/90 hover:to-pastel-pink/90 text-gray-800">
-            <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Interactive Algorithm Visualizer
-          </Badge>
-          <h1 className="text-7xl font-bold text-gray-800 mb-4 leading-tight">
-            Master DSA. Visually.
+          
+          <h1 className="text-6xl md:text-8xl font-bold hero-text mb-8 leading-tight">
+            Master{' '}
+            <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent animate-text-shimmer">
+              Algorithms
+            </span>
+            <br />
+            Visually
           </h1>
-          <p className="text-2xl text-gray-700 max-w-2xl mx-auto">
-            Master data structures and algorithms through interactive visualizations and pattern-based learning
+          
+          <p className="text-xl md:text-2xl hero-subtitle mb-12 max-w-3xl mx-auto leading-relaxed">
+            Experience the future of algorithmic learning with interactive visualizations, 
+            floating technology icons, and AI-powered pattern-based mastery techniques
           </p>
           
-          <div className="flex flex-col sm:flex-row gap-5 justify-center mt-12">
+          <div className="flex flex-col sm:flex-row gap-6 justify-center mb-16">
             <Link to="/visualizer">
-              <button className="pastel-btn-primary flex items-center justify-center">
-                <Play className="mr-2 h-5 w-5" />
+              <button className="glass-high-contrast bg-gradient-to-r from-blue-500/20 to-purple-600/30 hover:from-blue-400/30 hover:to-purple-500/40 text-white text-lg px-8 py-4 rounded-lg font-semibold transition-all duration-300 border border-blue-400/40 hover:border-purple-400/60 flex items-center group hover:scale-105 hover:shadow-xl hover:shadow-blue-500/25">
+                <Play className="mr-3 h-6 w-6 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" />
                 Start Visualizing
               </button>
             </Link>
             <Link to="/learn">
-              <button className="pastel-btn-secondary flex items-center justify-center">
-                <Book className="mr-2 h-5 w-5 text-gray-700" />
-                Learn Patterns
+              <button className="glass-high-contrast bg-gradient-to-r from-emerald-500/20 to-teal-600/30 hover:from-emerald-400/30 hover:to-teal-500/40 text-white text-lg px-8 py-4 rounded-lg font-semibold transition-all duration-300 border border-emerald-400/40 hover:border-teal-400/60 flex items-center group hover:scale-105 hover:shadow-xl hover:shadow-emerald-500/25">
+                <Lightbulb className="mr-3 h-6 w-6 transition-transform duration-300 group-hover:scale-110 group-hover:bounce" />
+                Explore Patterns
               </button>
             </Link>
           </div>
           
-          <div className="pt-20 flex justify-center">
-            <button onClick={scrollToVisualizer} className="text-gray-700 hover:text-gray-900 transition-colors animate-bounce">
+          <div className="flex justify-center">
+            <button 
+              onClick={scrollToShowcase}
+              className="text-enhanced-light hover:text-white transition-colors animate-bounce"
+            >
               <ArrowDown className="h-8 w-8" />
             </button>
           </div>
         </div>
-      </div>
-      
-      <div ref={visualizerSectionRef} className="container mx-auto px-4 py-20">
-        <div className="text-center mb-12">
-          <Badge className="mb-4 px-4 py-1 bg-gradient-to-r from-pastel-sky to-pastel-mint hover:from-pastel-sky/90 hover:to-pastel-mint/90 text-gray-800">
-            <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Interactive Preview
-          </Badge>
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">Watch Algorithms in Action</h2>
-          <p className="text-xl text-gray-700 max-w-2xl mx-auto">
-            Experience algorithm execution like never before with our visual step-by-step approach
-          </p>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="order-2 md:order-1">
-            <SimpleVisualization />
+      </section>
+
+      {/* Interactive Showcase */}
+      <section id="showcase" ref={showcaseRef} className="container mx-auto px-6 py-24 relative z-10">
+        <div className={`transition-all duration-1000 ${isVisible.showcase ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="section-overlay">
+            <div className="text-center mb-16">
+              <Badge className="relative overflow-hidden bg-gradient-to-r from-orange-500/20 via-yellow-500/20 to-red-500/20 border border-orange-400/30 text-white px-6 py-2 text-sm font-medium mb-6 rounded-full backdrop-blur-sm animate-breathing-glow hover:scale-105 transition-all duration-300">
+                <div className="absolute inset-0 bg-gradient-to-r from-orange-400/10 to-yellow-400/10 animate-chatgpt-gradient"></div>
+                <div className="relative flex items-center">
+                  <Target className="mr-2 h-4 w-4 animate-pulse text-orange-300" />
+                  Interactive Experience
+                </div>
+              </Badge>
+              <h2 className="text-4xl md:text-6xl font-bold hero-text mb-6">
+                See Algorithms{' '}
+                <span className="bg-gradient-to-r from-yellow-400 to-blue-400 bg-clip-text text-transparent">
+                  Come Alive
+                </span>
+              </h2>
+              <p className="text-xl hero-subtitle max-w-3xl mx-auto">
+                Watch your code execute in real-time with our advanced visualization engine
+              </p>
+            </div>
+            
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div className="order-2 lg:order-1">
+                <ChatGPTVisualization />
+              </div>
+              <div className="order-1 lg:order-2 space-y-8">
+                <ChatGPTCodeSnippet />
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="glass-high-contrast p-4 text-center">
+                    <div className="text-3xl font-bold text-enhanced mb-2">50+</div>
+                    <div className="text-enhanced-light">Algorithms</div>
+                  </div>
+                  <div className="glass-high-contrast p-4 text-center">
+                    <div className="text-3xl font-bold text-enhanced mb-2">25+</div>
+                    <div className="text-enhanced-light">Tech Icons</div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <div className="space-y-8 order-1 md:order-2">
-            <h3 className="text-3xl font-bold text-gray-800">
-              See How It Works
-            </h3>
-            <p className="text-xl text-gray-700">
-              Experience our interactive algorithm visualizer that lets you see complex algorithms in action, step by step.
-            </p>
-            <ul className="space-y-4">
+        </div>
+      </section>
+
+      {/* Features Section */}
+      <section id="features" className="container mx-auto px-6 py-24 relative z-10">
+        <div className={`transition-all duration-1000 ${isVisible.features ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+          <div className="section-overlay">
+            <div className="text-center mb-16">
+              <Badge className="relative overflow-hidden bg-gradient-to-r from-green-500/20 via-teal-500/20 to-blue-500/20 border border-green-400/30 text-white px-6 py-2 text-sm font-medium mb-6 rounded-full backdrop-blur-sm animate-breathing-glow hover:scale-105 transition-all duration-300">
+                <div className="absolute inset-0 bg-gradient-to-r from-green-400/10 to-teal-400/10 animate-chatgpt-gradient"></div>
+                <div className="relative flex items-center">
+                  <Layers className="mr-2 h-4 w-4 animate-pulse text-green-300" />
+                  Powerful Features
+                </div>
+              </Badge>
+              <h2 className="text-4xl md:text-6xl font-bold hero-text mb-6">
+                Why Choose{' '}
+                <span className="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
+                  AlgoLab
+                </span>
+              </h2>
+            </div>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {[
-                "Real-time visualization of algorithm execution",
-                "Step through code line-by-line",
-                "Adjust speed and input parameters",
-                "Compare different algorithms side by side"
-              ].map((item, index) => (
-                <li key={index} className="flex items-start bg-white/40 p-3 rounded-lg border border-pastel-pink/30">
-                  <CheckCircle2 className="h-6 w-6 text-gray-700 mr-3 mt-0.5 flex-shrink-0" />
-                  <span className="text-gray-700">{item}</span>
-                </li>
+                {
+                  icon: <Eye size={28} />,
+                  title: "Visual Learning",
+                  description: "See every step of algorithm execution with our advanced visualization engine that makes complex concepts crystal clear.",
+                  gradient: "from-blue-500 to-purple-600",
+                  delay: 0
+                },
+                {
+                  icon: <Brain size={28} />,
+                  title: "Pattern Recognition",
+                  description: "Master the 15 core algorithm patterns that solve 90% of coding interview problems through visual pattern learning.",
+                  gradient: "from-purple-500 to-pink-600",
+                  delay: 200
+                },
+                {
+                  icon: <Zap size={28} />,
+                  title: "Interactive Code",
+                  description: "Step through algorithms line by line with real-time highlighting and variable tracking for deep understanding.",
+                  gradient: "from-green-500 to-blue-600",
+                  delay: 400
+                },
+                {
+                  icon: <Rocket size={28} />,
+                  title: "Performance Analytics",
+                  description: "Analyze time and space complexity with visual graphs and performance comparisons between different approaches.",
+                  gradient: "from-yellow-500 to-red-600",
+                  delay: 600
+                },
+                {
+                  icon: <Target size={28} />,
+                  title: "Adaptive Learning",
+                  description: "AI-powered recommendations that adapt to your learning style and help you focus on areas that need improvement.",
+                  gradient: "from-indigo-500 to-purple-600",
+                  delay: 800
+                },
+                {
+                  icon: <Trophy size={28} />,
+                  title: "Interview Ready",
+                  description: "Practice with real interview questions and get instant feedback on your solutions with optimal approach suggestions.",
+                  gradient: "from-pink-500 to-orange-600",
+                  delay: 1000
+                }
+              ].map((feature, index) => (
+                <ChatGPTFeatureCard
+                  key={index}
+                  icon={feature.icon}
+                  title={feature.title}
+                  description={feature.description}
+                  gradient={feature.gradient}
+                  delay={feature.delay}
+                />
               ))}
-            </ul>
-            <div className="pt-4">
-              <Link to="/visualizer">
-                <button className="pastel-btn-primary flex items-center group">
-                  Try Full Visualizer <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </Link>
             </div>
           </div>
         </div>
-      </div>
-      
-      <div className="container mx-auto px-4 py-20 flex flex-col lg:flex-row items-center gap-16">
-        <div className="lg:w-1/2 order-2 lg:order-1">
-          <AnimatedCodeSnippet />
-        </div>
-        <div className="lg:w-1/2 space-y-8 order-1 lg:order-2">
-          <Badge className="mb-2 px-4 py-1 bg-gradient-to-r from-pastel-lavender to-pastel-pink hover:from-pastel-lavender/90 hover:to-pastel-pink/90 text-gray-800">
-            <Sparkles className="mr-1.5 h-3.5 w-3.5" /> Interactive Learning
-          </Badge>
-          <h2 className="text-4xl font-bold text-gray-800">
-            Visualize Your Algorithms in Action
-          </h2>
-          <p className="text-xl text-gray-700">
-            Watch your code execute step by step with intuitive visualizations that make complex algorithms crystal clear.
-          </p>
-          <ul className="space-y-4">
-            {[
-              "See each step of the algorithm in real-time",
-              "Understand time and space complexity visually",
-              "Debug and optimize algorithms with ease",
-              "Learn by seeing, not just reading"
-            ].map((item, index) => (
-                <li key={index} className="flex items-start bg-white/40 p-3 rounded-lg border border-pastel-lavender/30">
-                <CheckCircle2 className="h-6 w-6 text-gray-700 mr-3 mt-0.5 flex-shrink-0" />
-                <span className="text-gray-700 font-medium">{item}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      </section>
 
-      <div id="comparison-section" className="container mx-auto px-4 py-20">
-        <div className="text-center mb-14">
-          <Badge className="mb-4 px-4 py-1 bg-gradient-to-r from-pastel-sky to-pastel-lavender hover:from-pastel-sky/90 hover:to-pastel-lavender/90 text-gray-800">
-            <Trophy className="mr-1.5 h-3.5 w-3.5" /> Why Choose AlgoLab
-          </Badge>
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">
-            The AlgoLab Difference
-          </h2>
-          <p className="text-xl text-gray-700 max-w-2xl mx-auto">
-            See how our approach transforms the way you learn algorithms
-          </p>
-        </div>
-        
-        <div className={`transition-all duration-1000 transform ${isVisible.comparison ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          <ComparisonTable />
-        </div>
-      </div>
-
-      <div id="patterns-section" className="container mx-auto px-4 py-24">
-        <div className="text-center mb-14">
-          <Badge className="mb-4 px-4 py-1 bg-gradient-to-r from-pastel-mint to-pastel-sky hover:from-pastel-mint/90 hover:to-pastel-sky/90 text-gray-800">
-            <Brain className="mr-1.5 h-3.5 w-3.5" /> Algorithm Patterns
-          </Badge>
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">
-            Master the Key Algorithm Patterns
-          </h2>
-          <p className="text-xl text-gray-700 mt-2 max-w-2xl mx-auto">
-            Learn the fundamental patterns that solve 90% of coding interview problems
-          </p>
-        </div>
-        
-        <div className={`grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 transition-opacity duration-1000 ${isVisible.patterns ? 'opacity-100' : 'opacity-0'}`}>
-          {[
-            {
-              icon: <GitFork className="h-6 w-6" />,
-              title: "Divide & Conquer",
-              description: "Breaking problems into smaller, manageable sub-problems that are solved independently."
-            },
-            {
-              icon: <Share2 className="h-6 w-6" />,
-              title: "Two Pointers",
-              description: "Efficient technique for problems involving sorted arrays or searching for pairs."
-            },
-            {
-              icon: <Brain className="h-6 w-6" />,
-              title: "Dynamic Programming",
-              description: "Optimize recursive algorithms by storing results of subproblems to avoid recomputation."
-            },
-            {
-              icon: <BarChart className="h-6 w-6" />,
-              title: "Sliding Window",
-              description: "Find subarrays or substrings that satisfy given conditions with optimized time complexity."
-            },
-            {
-              icon: <Code className="h-6 w-6" />,
-              title: "Graph Algorithms",
-              description: "Master traversal techniques like BFS, DFS and algorithms for shortest paths and connectivity."
-            },
-            {
-              icon: <Rocket className="h-6 w-6" />,
-              title: "Greedy Algorithms",
-              description: "Make optimal local choices at each step with the hope of finding a global optimum."
-            }
-          ].map((item, index) => (
-            <AlgorithmPatternCard 
-              key={index} 
-              icon={item.icon} 
-              title={item.title} 
-              description={item.description} 
-              delay={index * 100}
-              colorClass={index}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div id="features-section" className="container mx-auto px-4 py-20 relative">
-        <div className="text-center mb-16">
-          <Badge className="mb-4 px-4 py-1 bg-gradient-to-r from-pastel-lavender to-pastel-peach hover:from-pastel-lavender/90 hover:to-pastel-peach/90 text-gray-800">
-            <Stars className="mr-1.5 h-3.5 w-3.5" /> Our Approach
-          </Badge>
-          <h2 className="text-4xl font-bold text-gray-800 mb-4">How AlgoLab Works</h2>
-          <p className="text-xl text-gray-700 mt-2 max-w-2xl mx-auto">
-            Three pillars to master algorithms effectively
-          </p>
-        </div>
-        
-        <div className={`grid md:grid-cols-3 gap-8 transition-all duration-1000 ${isVisible.features ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-          {[{
-            icon: <Laptop size={32} />,
-            title: "Algorithm Visualizer",
-            description: "See algorithms in action with step-by-step visualizations that help you understand how they work in real-time.",
-            gradient: "bg-pastel-pink/60",
-            delay: 0
-          }, {
-            icon: <FlaskConical size={32} />,
-            title: "Pattern-Based Learning",
-            description: "Learn the 15 essential algorithm patterns that will help you solve 90% of coding interview problems.",
-            gradient: "bg-pastel-lavender/60",
-            delay: 200
-          }, {
-            icon: <Code size={32} />,
-            title: "Interactive Code",
-            description: "Follow along with code implementations as they execute, with highlighted lines showing each step of the algorithm.",
-            gradient: "bg-pastel-sky/60",
-            delay: 400
-          }].map((feature, index) => (
-            <FeatureCard 
-              key={index}
-              icon={feature.icon}
-              title={feature.title}
-              description={feature.description}
-              iconColor={feature.gradient}
-              delay={feature.delay}
-            />
-          ))}
-        </div>
-      </div>
-
-      <div id="cta-section" className="container mx-auto px-4 py-20">
-        <div className={`relative overflow-hidden rounded-2xl p-12 text-center shadow-xl transition-all duration-1000 ${isVisible.cta ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
-          style={{
-            background: 'linear-gradient(135deg, rgba(246,219,245,0.9) 0%, rgba(234,172,232,0.9) 50%, rgba(249,255,182,0.9) 100%)'
-          }}
-        >
-          <div className="absolute inset-0 overflow-hidden">
-            {Array.from({ length: 30 }).map((_, i) => (
-              <div 
-                key={i}
-                className="absolute bg-white rounded-full opacity-30"
-                style={{
-                  width: Math.random() * 12 + 5 + 'px',
-                  height: Math.random() * 12 + 5 + 'px',
-                  top: Math.random() * 100 + '%',
-                  left: Math.random() * 100 + '%',
-                }}
-              />
-            ))}
-            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-30"></div>
+      {/* CTA Section */}
+      <section id="cta" className="container mx-auto px-6 py-24 relative z-10">
+        <div className={`transition-all duration-1000 ${isVisible.cta ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
+          <div className="card-chatgpt text-center p-16 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-purple-600/20 to-pink-600/20 animate-chatgpt-gradient"></div>
+            
+            <div className="relative z-10">
+              <div className="w-20 h-20 mx-auto mb-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl flex items-center justify-center animate-breathing-glow">
+                <PartyPopper className="h-10 w-10 text-white" />
+              </div>
+              
+              <h2 className="text-4xl md:text-6xl font-bold hero-text mb-6">
+                Ready to{' '}
+                <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent animate-text-shimmer">
+                  Transform
+                </span>
+                <br />
+                Your Coding Skills?
+              </h2>
+              
+              <p className="text-xl hero-subtitle mb-12 max-w-2xl mx-auto">
+                Join thousands of developers who've mastered algorithms through visual learning. 
+                Start your journey today and unlock your coding potential.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-6 justify-center">
+                <Link to="/visualizer">
+                  <button className="glass-high-contrast bg-gradient-to-r from-pink-500/20 to-rose-600/30 hover:from-pink-400/30 hover:to-rose-500/40 text-white text-lg px-8 py-4 rounded-lg font-semibold transition-all duration-300 border border-pink-400/40 hover:border-rose-400/60 group hover:scale-105 hover:shadow-xl hover:shadow-pink-500/25">
+                    <span className="flex items-center">
+                      <Rocket className="mr-3 h-6 w-6 transition-transform duration-300 group-hover:scale-110 group-hover:translate-y-[-2px]" />
+                      Start Free Trial
+                    </span>
+                  </button>
+                </Link>
+                <Link to="/learn">
+                  <button className="glass-high-contrast bg-gradient-to-r from-violet-500/20 to-indigo-600/30 hover:from-violet-400/30 hover:to-indigo-500/40 text-white text-lg px-8 py-4 rounded-lg font-semibold transition-all duration-300 border border-violet-400/40 hover:border-indigo-400/60 group hover:scale-105 hover:shadow-xl hover:shadow-violet-500/25">
+                    <span className="flex items-center">
+                      <Eye className="mr-3 h-6 w-6 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6" />
+                      View Demo
+                    </span>
+                  </button>
+                </Link>
+              </div>
+              
+              <div className="mt-12 flex items-center justify-center space-x-2">
+                <div className="flex">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-6 w-6 text-yellow-400 fill-yellow-400" />
+                  ))}
+                </div>
+                <span className="ml-3 text-enhanced-light">Trusted by 10,000+ developers</span>
+              </div>
+            </div>
           </div>
-          <div className="relative z-10">
-            <PartyPopper className="h-14 w-14 mx-auto mb-6 text-gray-800" />
-            <h2 className="text-5xl font-bold mb-6 text-gray-800">Ready to master algorithms?</h2>
-            <p className="text-2xl mb-10 max-w-2xl mx-auto text-gray-700">
-              Start your journey to algorithmic thinking today and transform your problem-solving abilities.
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="container mx-auto px-6 py-12 border-t border-white/10 relative z-10">
+        <div className="glass-high-contrast p-6 rounded-xl">
+          <div className="flex flex-col md:flex-row items-center justify-between">
+            <div className="flex items-center space-x-3 mb-6 md:mb-0">
+              <div className="w-8 h-8 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
+                <Atom className="h-5 w-5 text-white" />
+              </div>
+              <span className="font-bold text-xl text-enhanced">AlgoLab</span>
+            </div>
+            
+            <p className="text-enhanced-light text-center">
+              Made with ❤️ by Brijesh Kumar
             </p>
-            <div className="flex flex-col sm:flex-row gap-5 justify-center">
-              <Link to="/visualizer">
-                <button className="pastel-btn-primary text-lg px-8 py-4">
-                  Try Algorithm Visualizer
-                </button>
-              </Link>
-              <Link to="/learn">
-                <button className="pastel-btn-secondary text-lg px-8 py-4 flex items-center">
-                  Explore DSA Patterns <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-                </button>
-              </Link>
+            
+            <div className="flex items-center space-x-6 mt-6 md:mt-0">
+              <a href="#" className="text-enhanced-light hover:text-white transition-colors">
+                <Github className="h-6 w-6" />
+              </a>
+              <a href="#" className="text-enhanced-light hover:text-white transition-colors">
+                <MessageSquare className="h-6 w-6" />
+              </a>
             </div>
-            <div className="mt-8 flex justify-center gap-4">
-              {[...Array(5)].map((_, i) => (
-                <Star key={i} className="h-6 w-6 text-yellow-500 fill-yellow-500" />
-              ))}
-            </div>
-            <p className="text-gray-700 mt-2">Join thousands of developers who improved their algorithm skills</p>
           </div>
         </div>
-      </div>
-
-      <div className="container mx-auto px-4 pb-16">
-        <Alert className="bg-gradient-to-r from-pastel-lavender/30 to-pastel-pink/30 border-pastel-pink/20">
-          <Medal className="h-5 w-5 text-gray-700" />
-          <AlertTitle className="text-gray-800 flex items-center">
-            <Play className="mr-2" size={18} />
-            Improved Visualizations
-          </AlertTitle>
-          <AlertDescription className="text-gray-700">
-            We've enhanced algorithm visualizations for all pattern types! Try them out in the Learn section.
-          </AlertDescription>
-        </Alert>
-      </div>
-
-      <div className="container mx-auto px-4 py-6 border-t border-pastel-pink/20">
-        <p className="text-center text-gray-700">
-          Made with ❤️ by Muskan Dhingra
-        </p>
-      </div>
+      </footer>
     </div>
   );
 };

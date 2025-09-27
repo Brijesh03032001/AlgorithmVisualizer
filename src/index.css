@@ -91,7 +91,10 @@
     @apply border-border;
   }
   body {
-    @apply bg-gradient-to-br from-[hsl(var(--pastel-lavender)/80)] via-[hsl(var(--pastel-sky)/60)] to-[hsl(var(--pastel-mint)/70)] text-foreground min-h-screen;
+    @apply text-foreground min-h-screen;
+    background: linear-gradient(-45deg, #ffecd2, #fcb69f, #ffecd2, #fcb69f, #a8edea, #fed6e3, #d299c2, #fef9d7, #dee5d4, #f093fb, #f5576c, #4facfe, #00f2fe);
+    background-size: 400% 400%;
+    animation: chatgpt-gradient 15s ease infinite;
   }
 }
 
@@ -260,6 +263,57 @@
   100% { opacity: 0.6; }
 }
 
+/* ChatGPT-5 inspired gradient animation */
+@keyframes chatgpt-gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Floating particles animation */
+@keyframes float-particle {
+  0%, 100% { 
+    transform: translateY(0px) translateX(0px) rotate(0deg); 
+    opacity: 0.3;
+  }
+  25% { 
+    transform: translateY(-20px) translateX(10px) rotate(90deg); 
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translateY(-10px) translateX(-15px) rotate(180deg); 
+    opacity: 0.4;
+  }
+  75% { 
+    transform: translateY(10px) translateX(5px) rotate(270deg); 
+    opacity: 0.7;
+  }
+}
+
+/* Breathing glow effect */
+@keyframes breathing-glow {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+    transform: scale(1.02);
+  }
+}
+
+/* Text shimmer effect */
+@keyframes text-shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
 .visualization-bar {
   @apply transition-all duration-300;
 }
@@ -268,23 +322,312 @@
   animation: bar-highlight 1.5s infinite;
 }
 
-/* Landing page animations */
+/* Landing page animations - optimized for performance */
 @keyframes pulse-soft {
   0%, 100% { opacity: 0.9; }
   50% { opacity: 0.5; }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) translateX(0px); }
+  25% { transform: translateY(-10px) translateX(5px); }
+  50% { transform: translateY(-5px) translateX(-5px); }
+  75% { transform: translateY(5px) translateX(3px); }
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
 }
 
 .animate-pulse-soft {
   animation: pulse-soft 3s infinite ease-in-out;
 }
 
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-5px); }
+.animate-pulse-slow {
+  animation: pulse-slow 4s infinite ease-in-out;
 }
 
-.animate-float {
-  animation: float 5s infinite ease-in-out;
+.animate-float-slow {
+  animation: float-slow 20s infinite ease-in-out;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.5s ease-out forwards;
+}
+
+.animate-gradient {
+  animation: gradient-shift 3s ease infinite;
+  background-size: 200% 200%;
+}
+
+/* New ChatGPT-5 inspired animations */
+.animate-chatgpt-gradient {
+  animation: chatgpt-gradient 15s ease infinite;
+}
+
+.animate-float-particle {
+  animation: float-particle 25s linear infinite;
+}
+
+.animate-breathing-glow {
+  animation: breathing-glow 4s ease-in-out infinite;
+}
+
+.animate-text-shimmer {
+  animation: text-shimmer 3s linear infinite;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.8), transparent);
+  background-size: 200% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+
+/* Enhanced glass effects for ChatGPT-5 theme */
+.glass-chatgpt {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+}
+
+.glass-chatgpt:hover {
+  background: rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* High contrast glass for better visibility */
+.glass-high-contrast {
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  border-radius: 16px;
+}
+
+.glass-high-contrast:hover {
+  background: rgba(0, 0, 0, 0.8);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* ChatGPT-5 gradient buttons */
+.btn-chatgpt-primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  padding: 12px 24px;
+  color: white;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-chatgpt-primary::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-chatgpt-primary:hover::before {
+  left: 100%;
+}
+
+.btn-chatgpt-primary:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* ChatGPT-5 card styles */
+.card-chatgpt {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 20px;
+  padding: 24px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.card-chatgpt::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, #ff0081, #ff8c00, #40e0d0, #ff0081);
+  border-radius: 22px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+  animation: chatgpt-gradient 3s ease infinite;
+  background-size: 400% 400%;
+}
+
+.card-chatgpt:hover::before {
+  opacity: 0.7;
+}
+
+.card-chatgpt:hover {
+  transform: translateY(-5px);
+  background: rgba(0, 0, 0, 0.7);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Enhanced text visibility */
+.text-enhanced {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  color: white;
+}
+
+.text-enhanced-light {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.text-enhanced-dark {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+  color: white;
+  font-weight: 600;
+}
+
+/* Dark overlay for sections */
+.section-overlay {
+  background: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  padding: 2rem;
+  margin: 1rem 0;
+}
+
+/* Hero text with better contrast */
+.hero-text {
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+  color: white;
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+/* Performance optimizations */
+.will-change-transform {
+  will-change: transform;
+}
+
+.will-change-opacity {
+  will-change: opacity;
+}
+
+/* Smooth transitions for better UX */
+.transition-smooth {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.transition-bounce {
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+/* Professional hover effects */
+.hover-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(59, 130, 246, 0.3);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
+}
+
+/* Glass effect improvements */
+.glass-modern {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Button improvements */
+.btn-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Text gradient */
+.text-gradient {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Card improvements */
+.card-modern {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.card-modern:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-5px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
 }
 
 /* Gradient animated text */
@@ -403,4 +746,60 @@
 .pastel-card {
   @apply bg-white/70 backdrop-blur-sm border border-gray-100 rounded-xl p-6 shadow-sm
          transition-all duration-300 hover:shadow-md hover:bg-white/80;
+}
+
+/* CS Icons floating animation */
+@keyframes float-cs-icon {
+  0% { 
+    transform: translateY(0px) translateX(0px) rotate(0deg) scale(1);
+    opacity: 0.3;
+  }
+  25% { 
+    transform: translateY(-30px) translateX(20px) rotate(90deg) scale(1.1);
+    opacity: 0.6;
+  }
+  50% { 
+    transform: translateY(-15px) translateX(-25px) rotate(180deg) scale(0.9);
+    opacity: 0.8;
+  }
+  75% { 
+    transform: translateY(-45px) translateX(10px) rotate(270deg) scale(1.05);
+    opacity: 0.5;
+  }
+  100% { 
+    transform: translateY(0px) translateX(0px) rotate(360deg) scale(1);
+    opacity: 0.3;
+  }
+}
+
+/* Optimized version with less complex transforms */
+@keyframes float-cs-icon-optimized {
+  0% { 
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.4;
+  }
+  25% { 
+    transform: translateY(-20px) translateX(15px);
+    opacity: 0.7;
+  }
+  50% { 
+    transform: translateY(-10px) translateX(-20px);
+    opacity: 0.6;
+  }
+  75% { 
+    transform: translateY(-30px) translateX(8px);
+    opacity: 0.5;
+  }
+  100% { 
+    transform: translateY(0px) translateX(0px);
+    opacity: 0.4;
+  }
+}
+
+.animate-float-cs-icon {
+  animation: float-cs-icon 20s ease-in-out infinite;
+}
+
+.animate-float-cs-icon-optimized {
+  animation: float-cs-icon-optimized 30s ease-in-out infinite;
 }
